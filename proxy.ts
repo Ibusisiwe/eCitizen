@@ -8,7 +8,7 @@ export default auth.middleware({
 export const config = {
   matcher: [
     // Protected routes requiring authentication
-    // '/dashboard/:path*',
+    '/dashboard/:path*',
     // '/api/:path*',
     // '/api/((?!auth).*)',
     // '/api/((?!auth|health).*)',
