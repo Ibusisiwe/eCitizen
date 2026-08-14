@@ -52,7 +52,7 @@ export async function handleSignUp(_state: ActionState, formData: FormData) {
 }
 
 export async function handleSignIn(_state: ActionState, formData: FormData) {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
+  const baseUrl = process.env.NEXT_PUBLIC_VERCEL_URL || "http://localhost:3000"
   const email = formData.get("email") as string
   const password = formData.get("password") as string
 
@@ -110,7 +110,7 @@ export async function handleResend(_state: ActionState, formData: FormData) {
   }
 
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
+    const baseUrl = process.env.NEXT_PUBLIC_VERCEL_URL || "http://localhost:3000"
 
     const { error } = await auth.sendVerificationEmail({
       email,
