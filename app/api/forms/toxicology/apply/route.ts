@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
         status,
         created_at
       ) VALUES (
-        ${session.data.user.id}, -- Replace with actual user_id from session
+        ${session.data.user.id}, 
         ${validatedData.firstName},
         ${validatedData.middleName || null},
         ${validatedData.lastName},

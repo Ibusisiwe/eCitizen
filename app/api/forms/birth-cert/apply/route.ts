@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
         status,
         created_at
       ) VALUES (
-        ${session.data.user.id}, -- Replace with actual user_id from session
+        ${session.data.user.id}, 
         ${validatedData.firstNameChild},
         ${validatedData.middleNameChild || null},
         ${validatedData.lastNameChild},
@@ -66,7 +66,13 @@ export async function POST(request: NextRequest) {
       throw new Error("Failed to create application")
     }
 
-    await notificationService.notifyApplicationSubmitted(session.data.user.id, "birth_certificate", result.id)
+    try {
+      await notificationService.notifyApplicationSubmitted(session.data.user.id, "birth_certificate", applicationId)
+    } catch (notifyError) {
+      // Log the error but don't fail the request
+      console.error('Notification failed:', notifyError)
+      // You could also queue the notification for retry here
+    }
 
     return NextResponse.json({
       success: true,

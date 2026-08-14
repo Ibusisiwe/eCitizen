@@ -10,7 +10,6 @@ export class NotificationService {
         title,
         message,
         category,
-        application_type,
         application_reference,
         created_at
       ) VALUES (
@@ -101,7 +100,6 @@ export class NotificationService {
       title: notificationData.title,
       message: notificationData.message,
       category: applicationType,
-      applicationType: applicationType,
       applicationReference,
     })
   }

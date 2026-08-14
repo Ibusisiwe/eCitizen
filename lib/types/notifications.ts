@@ -19,6 +19,5 @@ export interface CreateNotificationInput {
   title: string
   message: string
   category: NotificationCategory
-  applicationType?: string
   applicationReference?: string
 }

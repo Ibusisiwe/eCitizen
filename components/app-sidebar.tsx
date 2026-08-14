@@ -12,6 +12,7 @@ import {
   UserRoundArrowLeft,
 } from "lucide-react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import * as React from "react"
 import { NavMain } from "@/components/nav-main"
 import { NavSecondary } from "@/components/nav-secondary"
@@ -74,17 +75,15 @@ const data = {
       url: "/dashboard/policies/privacy-policy",
       icon: HatGlasses,
     },
-    {
-      title: "Log out",
-      url: "/api/logout",
-      icon: LogOut,
-    },
+    // REMOVED: Logout from here - it will be rendered separately
   ],
 }
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const router = useRouter()
   const [session, setSession] = React.useState<Session | null>(null)
   const [loading, setLoading] = React.useState(true)
+  const [isLoggingOut, setIsLoggingOut] = React.useState(false)
 
   React.useEffect(() => {
     authClient
@@ -108,7 +107,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         icon: User,
       }
     }
-    // Fallback/loading state
     return {
       name: "Loading...",
       email: "Loading...",
@@ -120,9 +118,20 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { setOpenMobile } = useSidebar()
 
   const handleLinkClick = () => {
-    // Close mobile sidebar when a link is clicked
     if (isMobile) {
       setOpenMobile(false)
+    }
+  }
+
+  const handleLogout = async () => {
+    setIsLoggingOut(true)
+    try {
+      // Use POST method
+      await fetch('/api/logout', { method: 'POST' })
+      router.push('/auth/login')
+    } catch (error) {
+      console.error('Logout failed:', error)
+      setIsLoggingOut(false)
     }
   }
 
@@ -148,7 +157,21 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       )}
       <SidebarContent>
         <NavMain items={data.navMain} />
+        
+        {/* Render secondary items */}
         <NavSecondary items={data.navSecondary} className="mt-auto" />
+        
+        {/* Render logout as a button */}
+        <div className="">
+          <button
+            onClick={handleLogout}
+            disabled={isLoggingOut}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-primary transition-colors hover:bg-muted-foreground/50"
+          >
+            <LogOut className="size-4" />
+            <span>{isLoggingOut ? "Logging out..." : "Log out"}</span>
+          </button>
+        </div>
       </SidebarContent>
       <SidebarFooter className="max-w-48">
         <NavUser user={userData} />
