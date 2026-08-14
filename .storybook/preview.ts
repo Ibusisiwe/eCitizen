@@ -1,5 +1,6 @@
 import type { Preview } from "@storybook/react"
 
+//@ts-ignore
 import "../styles/tailwind.css"
 
 const preview: Preview = {
