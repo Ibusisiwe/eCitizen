@@ -1,14 +1,14 @@
 // app/(forms)/passport/[step]/page.tsx
-import { Step1PersonalInfo } from './components/Step1PersonalInfo'
-import { Step2EquipmentDetails } from './components/Step2EquipmentDetails'
-import { Step3Review } from './components/Step3Review'
-import { Step4Confirmation } from './components/Step4Confirmation'
-import { Suspense } from 'react'
-import { FormSkeleton } from '../components/FormSkeleton'
-import { notFound } from 'next/navigation'
-import { useStepValidation } from '@/hooks/theatre/useStepValidation'
-import { StepPageClient } from './StepPageClient'
-import { ScrollToTop } from '@/components/scroll-to-top'
+import { notFound } from "next/navigation"
+import { Suspense } from "react"
+import { ScrollToTop } from "@/components/scroll-to-top"
+import { useStepValidation } from "@/hooks/theatre/useStepValidation"
+import { Step1PersonalInfo } from "./components/Step1PersonalInfo"
+import { Step2EquipmentDetails } from "./components/Step2EquipmentDetails"
+import { Step3Review } from "./components/Step3Review"
+import { Step4Confirmation } from "./components/Step4Confirmation"
+import { StepPageClient } from "./StepPageClient"
+import { FormSkeleton } from "../components/FormSkeleton"
 
 interface StepPageProps {
   params: Promise<{
@@ -23,13 +23,12 @@ const STEP_COMPONENTS: Record<number, React.ComponentType> = {
   4: Step4Confirmation,
 }
 
-// ✅ FIX: Make the component async and await params
 export default async function StepPage({ params }: StepPageProps) {
   // Unwrap the params Promise
   const { step } = await params
-  
+
   const stepNumber = parseInt(step)
-  
+
   // Validate step number
   if (isNaN(stepNumber) || stepNumber < 1 || stepNumber > 5) {
     notFound()

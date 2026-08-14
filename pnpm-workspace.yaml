@@ -1,0 +1,48 @@
+overrides:
+  tmp: ">=0.2.4" # Overrides all tmp versions <=0.2.3 to use >=0.2.4
+  hono: "4.12.25" # Forces hono to exactly 4.12.25
+
+onlyBuiltDependencies:
+  - "@swc/core"
+  - "core-js-pure"
+  - "esbuild"
+  - "postinstall-postinstall"
+  - "protobufjs"
+  - "sharp"
+  - "unrs-resolver"
+  - "core-js"
+
+minimumReleaseAgeExclude:
+  - '@hookform/resolvers@5.8.0'
+  - '@next/bundle-analyzer@16.3.1'
+  - '@next/env@16.3.1'
+  - '@next/eslint-plugin-next@16.3.1'
+  - '@next/mdx@16.3.1'
+  - '@next/swc-darwin-arm64@16.3.1'
+  - '@next/swc-darwin-x64@16.3.1'
+  - '@next/swc-linux-arm64-gnu@16.3.1'
+  - '@next/swc-linux-arm64-musl@16.3.1'
+  - '@next/swc-linux-x64-gnu@16.3.1'
+  - '@next/swc-linux-x64-musl@16.3.1'
+  - '@next/swc-win32-arm64-msvc@16.3.1'
+  - '@next/swc-win32-x64-msvc@16.3.1'
+  - '@storybook/addon-links@10.5.8'
+  - '@storybook/builder-webpack5@10.5.8'
+  - '@storybook/core-webpack@10.5.8'
+  - '@storybook/nextjs@10.5.8'
+  - '@storybook/preset-react-webpack@10.5.8'
+  - '@storybook/react-dom-shim@10.5.8'
+  - '@storybook/react@10.5.8'
+  - eslint-config-next@16.3.1
+  - eslint-plugin-storybook@10.5.8
+  - next@16.3.1
+  - shadcn@4.18.0
+  - storybook@10.5.8
+
+allowBuilds:
+  '@swc/core': true
+  core-js: true
+  core-js-pure: true
+  esbuild: true
+  postinstall-postinstall: true
+  unrs-resolver: true

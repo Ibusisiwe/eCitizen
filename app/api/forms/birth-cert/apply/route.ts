@@ -1,36 +1,24 @@
 // app/api/birth-cert/apply/route.ts
-import { NextRequest, NextResponse } from 'next/server'
-import { z } from 'zod'
-import { fullBirthCertificateSchema } from '@/lib/schemas/birth.certificate.schema'
-import { db } from '@/lib/db'
-import { auth } from '@/lib/auth/server';
-import { notificationService } from '@/lib/services/notification.service'
+import { NextRequest, NextResponse } from "next/server"
+import { z } from "zod"
+import { auth } from "@/lib/auth/server"
+import { db } from "@/lib/db"
+import { fullBirthCertificateSchema } from "@/lib/schemas/birth.certificate.schema"
+import { notificationService } from "@/lib/services/notification.service"
 
 export async function POST(request: NextRequest) {
   try {
-
     const session = await auth.getSession()
-        if (!session?.data?.user?.id) {
-          return NextResponse.json(
-            { success: false, message: 'Unauthorized' },
-            { status: 401 }
-          )
-        }
-
+    if (!session?.data?.user?.id) {
+      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 })
+    }
 
     const body = await request.json()
-    
-    // Validate the full form data
+
     const validatedData = fullBirthCertificateSchema.parse(body)
-    
-    // Here you would:
-    // 1. Save to database
-    // 2. Send confirmation email
-    
-    // Generate application ID
     const applicationId = `BCAS-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`
-    
-const [result] = await db`
+
+    const [result] = await db`
       INSERT INTO birth_certificate_applications (
         user_id,
         child_first_name,
@@ -74,34 +62,34 @@ const [result] = await db`
       )
       RETURNING *
     `
-     if (!result) {
-      throw new Error('Failed to create application')
+    if (!result) {
+      throw new Error("Failed to create application")
     }
 
-    await notificationService.notifyApplicationSubmitted(
-        session.data.user.id,  // Fix: Use session.data.user.id
-        'birth_certificate',   // Changed from 'toxicology' to match the form
-        result.id,
-    )
+    await notificationService.notifyApplicationSubmitted(session.data.user.id, "birth_certificate", result.id)
 
-    
-    
     return NextResponse.json({
       success: true,
       applicationId,
-      message: 'Application submitted successfully',
+      message: "Application submitted successfully",
     })
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({
-        success: false,
-        errors: error.issues,
-      }, { status: 400 })
+      return NextResponse.json(
+        {
+          success: false,
+          errors: error.issues,
+        },
+        { status: 400 }
+      )
     }
-    
-    return NextResponse.json({
-      success: false,
-      message: 'Internal server error',
-    }, { status: 500 })
+
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Internal server error",
+      },
+      { status: 500 }
+    )
   }
 }

@@ -1,7 +1,7 @@
 // lib/stores/passportStore.ts
-import { create } from 'zustand'
-import { persist, createJSONStorage } from 'zustand/middleware'
-import { FullToxicologyData } from '@/lib/schemas/toxicology.schema'
+import { create } from "zustand"
+import { createJSONStorage, persist } from "zustand/middleware"
+import { FullToxicologyData } from "@/lib/schemas/toxicology.schema"
 
 interface ToxicologyStore {
   currentStep: number
@@ -9,7 +9,7 @@ interface ToxicologyStore {
   isSubmitting: boolean
   submissionId: string | null
   errors: Record<string, string[]>
-  
+
   // Actions
   setCurrentStep: (step: number) => void
   updateFormData: (data: Partial<FullToxicologyData>) => void
@@ -32,29 +32,30 @@ export const useToxicologyStore = create<ToxicologyStore>()(
   persist(
     (set) => ({
       ...initialState,
-      
+
       setCurrentStep: (step) => set({ currentStep: step }),
-      
-      updateFormData: (data) => set((state) => ({
-        formData: { ...state.formData, ...data }
-      })),
-      
+
+      updateFormData: (data) =>
+        set((state) => ({
+          formData: { ...state.formData, ...data },
+        })),
+
       setSubmitting: (isSubmitting) => set({ isSubmitting }),
-      
+
       setSubmissionId: (id) => set({ submissionId: id }),
-      
+
       setErrors: (errors) => set({ errors }),
-      
+
       clearErrors: () => set({ errors: {} }),
-      
+
       resetForm: () => {
         set(initialState)
-        // Optionally clear localStorage
-        localStorage.removeItem('toxicology-storage')
+
+        localStorage.removeItem("toxicology-storage")
       },
     }),
     {
-      name: 'toxicology-storage',
+      name: "toxicology-storage",
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         currentStep: state.currentStep,

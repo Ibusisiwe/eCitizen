@@ -1,29 +1,25 @@
 // app/(forms)/passport/components/ContactDetailsFields.tsx
-'use client'
+"use client"
 
-import { UseFormReturn } from 'react-hook-form'
-import { Controller } from 'react-hook-form'
-import { useState } from 'react'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Checkbox } from '@/components/ui/checkbox'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { FullTheatreData } from '@/lib/schemas/theatre.schema'
+import { useState } from "react"
+import { Controller , UseFormReturn } from "react-hook-form"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { FullTheatreData } from "@/lib/schemas/theatre.schema"
 
 interface EquipDetailsFieldsProps {
   form: UseFormReturn<FullTheatreData>
 }
 
-
 export function EquipmentDetailsFields({ form }: EquipDetailsFieldsProps) {
-  const { control, watch, formState: { errors } } = form
+  const {
+    control,
+    watch,
+    formState: { errors },
+  } = form
 
   return (
     <div className="space-y-6">
@@ -35,11 +31,11 @@ export function EquipmentDetailsFields({ form }: EquipDetailsFieldsProps) {
             <Label>Type of Equipment applying for *</Label>
             <RadioGroup
               onValueChange={field.onChange}
-              value={field.value ?? ''}
+              value={field.value ?? ""}
               defaultValue={field.value}
               className="flex flex-col space-y-1"
             >
-              <div className="flex items-start space-x-3 space-y-0">
+              <div className="flex items-start space-y-0 space-x-3">
                 <RadioGroupItem value="Grand Piano" id="piano" />
                 <div className="space-y-1 leading-none">
                   <Label htmlFor="piano" className="font-normal">
@@ -47,7 +43,7 @@ export function EquipmentDetailsFields({ form }: EquipDetailsFieldsProps) {
                   </Label>
                 </div>
               </div>
-              <div className="flex items-start space-x-3 space-y-0">
+              <div className="flex items-start space-y-0 space-x-3">
                 <RadioGroupItem value="Projector" id="projector" />
                 <div className="space-y-1 leading-none">
                   <Label htmlFor="projector" className="font-normal">
@@ -56,14 +52,12 @@ export function EquipmentDetailsFields({ form }: EquipDetailsFieldsProps) {
                 </div>
               </div>
             </RadioGroup>
-            {errors.equipmentType && (
-              <p className="text-sm text-red-500">{errors.equipmentType.message as string}</p>
-            )}
+            {errors.equipmentType && <p className="text-sm text-red-500">{errors.equipmentType.message as string}</p>}
           </div>
         )}
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Controller
           name="startDate"
           control={control}
@@ -74,12 +68,10 @@ export function EquipmentDetailsFields({ form }: EquipDetailsFieldsProps) {
                 id="startDate"
                 type="date"
                 {...field}
-                value={field.value ?? ''}
-                className={errors.startDate ? 'border-red-500' : ''}
+                value={field.value ?? ""}
+                className={errors.startDate ? "border-red-500" : ""}
               />
-              {errors.startDate && (
-                <p className="text-sm text-red-500">{errors.startDate.message}</p>
-              )}
+              {errors.startDate && <p className="text-sm text-red-500">{errors.startDate.message}</p>}
             </div>
           )}
         />
@@ -94,13 +86,11 @@ export function EquipmentDetailsFields({ form }: EquipDetailsFieldsProps) {
                 id="endDate"
                 type="date"
                 {...field}
-                value={field.value ?? ''}
-                className={errors.endDate ? 'border-red-500' : ''}
+                value={field.value ?? ""}
+                className={errors.endDate ? "border-red-500" : ""}
               />
-              {errors.endDate && (
-                <p className="text-sm text-red-500">{errors.endDate.message}</p>
-              )}
-              <p className="text-sm text-card-foreground/50">Duration must NOT be more than 14 days</p>
+              {errors.endDate && <p className="text-sm text-red-500">{errors.endDate.message}</p>}
+              <p className="text-card-foreground/50 text-sm">Duration must NOT be more than 14 days</p>
             </div>
           )}
         />

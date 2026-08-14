@@ -1,40 +1,38 @@
-import type { Metadata, Viewport } from 'next'
-import '../styles/global.css'
-import iconLight from '@/public/images/icons/favicon-32x32.png'
-import iconDark from '@/public/images/icons/icon-dark.png'
-import { Geist } from "next/font/google";
-import { cn } from "@/lib/utils";
-import { AuthGuard } from '@/components/user-check'
-// import "@neondatabase/auth/ui/css"
-// import { Providers } from "./providers"
+import type { Metadata, Viewport } from "next"
+import "../styles/global.css"
+import { Geist } from "next/font/google"
+import { AuthGuard } from "@/components/user-check"
+import { cn } from "@/lib/utils"
+import iconLight from "@/public/images/icons/favicon-32x32.png"
+import iconDark from "@/public/images/icons/icon-dark.png"
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
 
 export const metadata: Metadata = {
-  title: 'eCitizen | Welcome',
-  description: 'Government of Kenya services simplified',
+  title: "eCitizen | Welcome",
+  description: "Government of Kenya services simplified",
   icons: {
     icon: [
       {
-        rel: 'icon',
-        media: '(prefers-color-scheme: light)',
+        rel: "icon",
+        media: "(prefers-color-scheme: light)",
         url: iconLight.src,
-        type: 'image/png',
-        sizes: '32x32',
+        type: "image/png",
+        sizes: "32x32",
       },
       {
-        rel: 'icon',
-        media: '(prefers-color-scheme: dark)',
+        rel: "icon",
+        media: "(prefers-color-scheme: dark)",
         url: iconDark.src,
-        type: 'image/png',
-        sizes: '32x32',
+        type: "image/png",
+        sizes: "32x32",
       },
       {
-        url: '/images/icons/favicon-32x32.png',
-        type: 'image/svg+xml',
+        url: "/images/icons/favicon-32x32.png",
+        type: "image/svg+xml",
       },
     ],
-    apple: '/images/icons/apple-icon.png',
+    apple: "/images/icons/apple-icon.png",
   },
   twitter: {
     card: "summary_large_image",
@@ -52,10 +50,10 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
+  colorScheme: "light dark",
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
+    { media: "(prefers-color-scheme: light)", color: "white" },
+    { media: "(prefers-color-scheme: dark)", color: "black" },
   ],
 }
 
@@ -67,9 +65,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn("font-sans", geist.variable)}>
       <body className="antialiased">
-        <AuthGuard>
-        {children}
-        </AuthGuard>
+        <AuthGuard>{children}</AuthGuard>
       </body>
     </html>
   )

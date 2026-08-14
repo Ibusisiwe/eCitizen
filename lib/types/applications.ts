@@ -1,10 +1,5 @@
 // lib/types/applications.ts
-export type ApplicationType = 
-  | 'passport' 
-  | 'birth-certificate' 
-  | 'police-clearance' 
-  | 'theatre' 
-  | 'toxicology'
+export type ApplicationType = "passport" | "birth-certificate" | "police-clearance" | "theatre" | "toxicology"
 
 export type BaseApplication = {
   id: number
@@ -15,7 +10,7 @@ export type BaseApplication = {
 }
 
 export type PassportApplication = BaseApplication & {
-  type: 'passport'
+  type: "passport"
   firstName: string
   middleName?: string
   lastName: string
@@ -36,7 +31,7 @@ export type PassportApplication = BaseApplication & {
 }
 
 export type BirthCertificateApplication = BaseApplication & {
-  type: 'birth-certificate'
+  type: "birth-certificate"
   childFirstName: string
   childMiddleName?: string
   childLastName: string
@@ -55,7 +50,7 @@ export type BirthCertificateApplication = BaseApplication & {
 }
 
 export type PoliceClearanceApplication = BaseApplication & {
-  type: 'police-clearance'
+  type: "police-clearance"
   firstName: string
   middleName?: string
   lastName: string
@@ -67,7 +62,7 @@ export type PoliceClearanceApplication = BaseApplication & {
 }
 
 export type TheatreApplication = BaseApplication & {
-  type: 'theatre'
+  type: "theatre"
   firstName: string
   middleName?: string
   lastName: string
@@ -80,7 +75,7 @@ export type TheatreApplication = BaseApplication & {
 }
 
 export type ToxicologyApplication = BaseApplication & {
-  type: 'toxicology'
+  type: "toxicology"
   firstName: string
   middleName?: string
   lastName: string
@@ -91,9 +86,9 @@ export type ToxicologyApplication = BaseApplication & {
   testType: string
 }
 
-export type AnyApplication = 
-  | PassportApplication 
-  | BirthCertificateApplication 
-  | PoliceClearanceApplication 
-  | TheatreApplication 
+export type AnyApplication =
+  | PassportApplication
+  | BirthCertificateApplication
+  | PoliceClearanceApplication
+  | TheatreApplication
   | ToxicologyApplication

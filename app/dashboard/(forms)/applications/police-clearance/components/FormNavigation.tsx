@@ -1,9 +1,9 @@
 // app/(forms)/passport/components/FormNavigation.tsx
-'use client'
+"use client"
 
-import { Button } from '@/components/ui/button'
-import { ChevronLeft, ChevronRight, Send } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { ChevronLeft, ChevronRight, Send } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
 interface FormNavigationProps {
   currentStep: number
@@ -25,10 +25,7 @@ export function FormNavigation({
   className,
 }: FormNavigationProps) {
   return (
-    <div className={cn(
-      "flex items-center justify-between pt-6 border-t mt-8",
-      className
-    )}>
+    <div className={cn("mt-8 flex items-center justify-between border-t pt-6", className)}>
       <Button
         type="button"
         variant="outline"
@@ -36,7 +33,7 @@ export function FormNavigation({
         disabled={currentStep === 1 || isSubmitting}
         className="flex items-center gap-2"
       >
-        <ChevronLeft className="w-4 h-4" />
+        <ChevronLeft className="h-4 w-4" />
         Back
       </Button>
 
@@ -48,23 +45,18 @@ export function FormNavigation({
           className="flex items-center gap-2 bg-green-600 hover:bg-green-700"
         >
           {isSubmitting ? (
-            'Submitting...'
+            "Submitting..."
           ) : (
             <>
               Submit Application
-              <Send className="w-4 h-4" />
+              <Send className="h-4 w-4" />
             </>
           )}
         </Button>
       ) : (
-        <Button
-          type="button"
-          onClick={onNext}
-          disabled={isSubmitting}
-          className="flex items-center gap-2"
-        >
+        <Button type="button" onClick={onNext} disabled={isSubmitting} className="flex items-center gap-2">
           Next
-          <ChevronRight className="w-4 h-4" />
+          <ChevronRight className="h-4 w-4" />
         </Button>
       )}
     </div>

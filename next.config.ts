@@ -2,7 +2,7 @@ import withBundleAnalyzer from "@next/bundle-analyzer"
 import { type NextConfig } from "next"
 
 import { env } from "./env.mjs"
-const withMDX = require('@next/mdx')()
+const withMDX = require("@next/mdx")()
 const config: NextConfig = withMDX({
   reactStrictMode: true,
   logging: {

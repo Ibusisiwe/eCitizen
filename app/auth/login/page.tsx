@@ -1,12 +1,11 @@
-import type { Metadata } from 'next'
+import type { Metadata } from "next"
+import Link from "next/link"
 import { LoginContent } from "@/components/login-form"
 import EcitizenIcon from "@/components/ui/shared/icons/ecitizen-icon"
-import Link from "next/link"
-
 
 export const metadata: Metadata = {
-  title: 'Login | eCitizen',
-  description: 'Government of Kenya services simplified',
+  title: "Login | eCitizen",
+  description: "Government of Kenya services simplified",
 }
 
 export default function LoginPage() {
@@ -15,7 +14,7 @@ export default function LoginPage() {
       <div className="flex flex-col gap-4 p-6 md:p-10">
         <div className="flex justify-center gap-2 md:justify-start">
           <Link href="/" className="flex items-center gap-2 font-medium">
-            <div className="flex size-6 items-center justify-center rounded-md bg-white text-primary-foreground">
+            <div className="text-primary-foreground flex size-6 items-center justify-center rounded-md bg-white">
               <EcitizenIcon />
             </div>
             eCitizen
@@ -27,7 +26,7 @@ export default function LoginPage() {
           </div>
         </div>
       </div>
-      <div className="relative hidden bg-muted lg:block">
+      <div className="bg-muted relative hidden lg:block">
         <img
           src="/images/market.jpg"
           alt="Image"

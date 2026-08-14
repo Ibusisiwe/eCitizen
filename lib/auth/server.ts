@@ -1,4 +1,4 @@
-import { createNeonAuth } from '@neondatabase/auth/next/server';
+import { createNeonAuth } from "@neondatabase/auth/next/server"
 
 export const auth = createNeonAuth({
   baseUrl: process.env.NEON_AUTH_BASE_URL!,
@@ -8,5 +8,5 @@ export const auth = createNeonAuth({
   },
 
   // logLevel: 'silent', // disable Managed Better Auth logging
-  logLevel: 'debug',  // verbose proxy/upstream logging
-});
+  logLevel: "debug", // verbose proxy/upstream logging
+})

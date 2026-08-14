@@ -1,7 +1,7 @@
 // lib/stores/passportStore.ts
-import { create } from 'zustand'
-import { persist, createJSONStorage } from 'zustand/middleware'
-import { FullPassportData } from '@/lib/schemas/passport.schema'
+import { create } from "zustand"
+import { createJSONStorage, persist } from "zustand/middleware"
+import { FullPassportData } from "@/lib/schemas/passport.schema"
 
 interface PassportStore {
   currentStep: number
@@ -9,7 +9,7 @@ interface PassportStore {
   isSubmitting: boolean
   submissionId: string | null
   errors: Record<string, string[]>
-  
+
   // Actions
   setCurrentStep: (step: number) => void
   updateFormData: (data: Partial<FullPassportData>) => void
@@ -32,29 +32,30 @@ export const usePassportStore = create<PassportStore>()(
   persist(
     (set) => ({
       ...initialState,
-      
+
       setCurrentStep: (step) => set({ currentStep: step }),
-      
-      updateFormData: (data) => set((state) => ({
-        formData: { ...state.formData, ...data }
-      })),
-      
+
+      updateFormData: (data) =>
+        set((state) => ({
+          formData: { ...state.formData, ...data },
+        })),
+
       setSubmitting: (isSubmitting) => set({ isSubmitting }),
-      
+
       setSubmissionId: (id) => set({ submissionId: id }),
-      
+
       setErrors: (errors) => set({ errors }),
-      
+
       clearErrors: () => set({ errors: {} }),
-      
+
       resetForm: () => {
         set(initialState)
-        // Optionally clear localStorage
-        localStorage.removeItem('passport-storage')
+
+        localStorage.removeItem("passport-storage")
       },
     }),
     {
-      name: 'passport-storage',
+      name: "passport-storage",
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         currentStep: state.currentStep,

@@ -1,19 +1,11 @@
 // hooks/usePassportForm.ts
-import { useRouter } from 'next/navigation'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
-import { 
-  // personalInfoSchemaBase,
-  // contactDetailsSchemaBase,
-  // passportDetailsSchemaBase,
-  personalInfoSchema,
-  equipDetailsSchema,
-  fullTheatreSchema,
-  // FullPassportData,
-} from '@/lib/schemas/theatre.schema'
-import { useEffect, useCallback, useMemo } from 'react'
-import { useTheatreStore } from '@/lib/stores/theatreStore'
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useRouter } from "next/navigation"
+import { useCallback, useEffect, useMemo } from "react"
+import { useForm } from "react-hook-form"
+import { z } from "zod"
+import { equipDetailsSchema, fullTheatreSchema, personalInfoSchema } from "@/lib/schemas/theatre.schema"
+import { useTheatreStore } from "@/lib/stores/theatreStore"
 
 // API Response Types
 interface ApiResponse {
@@ -29,49 +21,28 @@ interface ApiErrorResponse {
 // Type Guard Functions
 function isApiErrorResponse(data: unknown): data is ApiErrorResponse {
   return (
-    typeof data === 'object' && 
-    data !== null && 
-    'message' in data && 
-    typeof (data as ApiErrorResponse).message === 'string'
+    typeof data === "object" &&
+    data !== null &&
+    "message" in data &&
+    typeof (data as ApiErrorResponse).message === "string"
   )
 }
 
 function isApiResponse(data: unknown): data is ApiResponse {
   return (
-    typeof data === 'object' && 
-    data !== null && 
-    'applicationId' in data && 
-    typeof (data as ApiResponse).applicationId === 'string'
+    typeof data === "object" &&
+    data !== null &&
+    "applicationId" in data &&
+    typeof (data as ApiResponse).applicationId === "string"
   )
 }
 
-// // ✅ FIXED: Use specific ZodObject types instead of ZodType<any>
-// type StepSchema = 
-//   | typeof personalInfoSchema
-//   | typeof contactDetailsSchema
-//   | typeof passportDetailsSchema
-
-// // Step schemas for validation
-// const STEP_SCHEMAS: { [key: number]: StepSchema } = {
-//   1: personalInfoSchema,
-//   2: contactDetailsSchema,
-//   3: passportDetailsSchema,
-// }
-
-// // ✅ FIXED: Helper to get schema with proper typing
-// function getStepSchema(step: number): z.ZodObject<any> {
-//   if (step === 1) return personalInfoSchema as z.ZodObject<any>
-//   if (step === 2) return contactDetailsSchema as z.ZodObject<any>
-//   if (step === 3) return passportDetailsSchema as z.ZodObject<any>
-//   return z.object({}) as z.ZodObject<any>
-// }
-
 export function useTheatreForm(step: number) {
   const router = useRouter()
-  const { 
-    currentStep, 
-    formData, 
-    updateFormData, 
+  const {
+    currentStep,
+    formData,
+    updateFormData,
     setCurrentStep,
     isSubmitting,
     setSubmitting,
@@ -80,7 +51,6 @@ export function useTheatreForm(step: number) {
     setSubmissionId,
   } = useTheatreStore()
 
-  // ✅ Memoize schema to prevent recreation
   const stepSchema = useMemo(() => {
     const schemas = {
       1: personalInfoSchema,
@@ -94,10 +64,9 @@ export function useTheatreForm(step: number) {
   const form = useForm({
     resolver: zodResolver(stepSchema as any),
     defaultValues: defaultValues,
-    mode: 'onChange',
+    mode: "onChange",
   })
 
-  // ✅ Optimize useEffect with useCallback
   const resetForm = useCallback(() => {
     if (formData) {
       form.reset(formData as any)
@@ -108,64 +77,64 @@ export function useTheatreForm(step: number) {
     resetForm()
   }, [step, resetForm])
 
-  // ✅ Memoized validation
   const isCurrentStepValid = useCallback((): boolean => {
     const values = form.getValues()
     const result = stepSchema.safeParse(values)
     return result.success
   }, [form, stepSchema])
 
-  // ✅ Memoized submit handler
-  const onSubmit = useCallback(async (data: any) => {
-    clearErrors()
-    
-    const result = stepSchema.safeParse(data)
-    
-    if (!result.success) {
-      result.error.issues.forEach((err) => {
-        const path = err.path.join('.') as any
-        form.setError(path, { 
-          message: err.message 
+  const onSubmit = useCallback(
+    async (data: any) => {
+      clearErrors()
+
+      const result = stepSchema.safeParse(data)
+
+      if (!result.success) {
+        result.error.issues.forEach((err) => {
+          const path = err.path.join(".") as any
+          form.setError(path, {
+            message: err.message,
+          })
         })
-      })
-      return
-    }
-    
-    updateFormData(data)
+        return
+      }
 
-    if (step === 2) {
-      setCurrentStep(3)
-      router.push('/dashboard/applications/theatre/3')
-    } else if (step < 2) {
-      const nextStep = step + 1
-      setCurrentStep(nextStep)
-      router.push(`/dashboard/applications/theatre/${nextStep}`)
-    }
-  }, [step, stepSchema, form, updateFormData, setCurrentStep, router, clearErrors])
+      updateFormData(data)
 
-  // ✅ Memoized submission
+      if (step === 2) {
+        setCurrentStep(3)
+        router.push("/dashboard/applications/theatre/3")
+      } else if (step < 2) {
+        const nextStep = step + 1
+        setCurrentStep(nextStep)
+        router.push(`/dashboard/applications/theatre/${nextStep}`)
+      }
+    },
+    [step, stepSchema, form, updateFormData, setCurrentStep, router, clearErrors]
+  )
+
   const submitApplication = useCallback(async () => {
     try {
       setSubmitting(true)
-      
+
       const fullValidation = fullTheatreSchema.safeParse(formData)
-      
+
       if (!fullValidation.success) {
         const errors: Record<string, string[]> = {}
         fullValidation.error.issues.forEach((err) => {
-          const path = err.path.join('.')
+          const path = err.path.join(".")
           if (!errors[path]) {
             errors[path] = []
           }
           errors[path].push(err.message)
         })
         setErrors(errors)
-        throw new Error('Please fix all validation errors')
+        throw new Error("Please fix all validation errors")
       }
-      
-      const response = await fetch('/api/forms/theatre/apply', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+
+      const response = await fetch("/api/forms/theatre/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(fullValidation.data),
       })
 
@@ -175,39 +144,35 @@ export function useTheatreForm(step: number) {
         if (isApiErrorResponse(responseData)) {
           throw new Error(responseData.message)
         }
-        throw new Error('Submission failed: Unknown error')
+        throw new Error("Submission failed: Unknown error")
       }
 
       if (!isApiResponse(responseData)) {
-        throw new Error('Invalid response format from server')
+        throw new Error("Invalid response format from server")
       }
 
       setSubmissionId(responseData.applicationId)
       const nextStep = step + 1
       setCurrentStep(nextStep)
-      router.push('/dashboard/applications/theatre/4')
-      
+      router.push("/dashboard/applications/theatre/4")
     } catch (error) {
-      const errorMessage = error instanceof Error 
-        ? error.message 
-        : 'Failed to submit application. Please try again.'
-      
+      const errorMessage = error instanceof Error ? error.message : "Failed to submit application. Please try again."
+
       setErrors({
-        submit: [errorMessage]
+        submit: [errorMessage],
       })
     } finally {
       setSubmitting(false)
     }
   }, [formData, router, setSubmitting, setErrors])
 
-  // ✅ Memoized error getter
   const getCurrentStepErrors = useCallback(() => {
     const data = form.getValues()
     const result = stepSchema.safeParse(data)
     if (!result.success) {
       const errors: Record<string, string[]> = {}
       result.error.issues.forEach((err) => {
-        const path = err.path.join('.')
+        const path = err.path.join(".")
         if (!errors[path]) {
           errors[path] = []
         }
@@ -218,45 +183,48 @@ export function useTheatreForm(step: number) {
     return null
   }, [form, stepSchema])
 
-  // ✅ Memoized navigation
-  const goToStep = useCallback((targetStep: number) => {
-    setCurrentStep(targetStep)
-    router.push(`/dashboard/applications/theatre/${targetStep}`)
-  }, [setCurrentStep, router])
+  const goToStep = useCallback(
+    (targetStep: number) => {
+      setCurrentStep(targetStep)
+      router.push(`/dashboard/applications/theatre/${targetStep}`)
+    },
+    [setCurrentStep, router]
+  )
 
-  // ✅ Memoized back navigation
   const goBack = useCallback(() => {
     if (currentStep > 1) {
       goToStep(currentStep - 1)
     }
   }, [currentStep, goToStep])
 
-  // ✅ Memoize return object to prevent unnecessary re-renders
-  return useMemo(() => ({
-    form,
-    onSubmit,
-    submitApplication,
-    isSubmitting,
-    currentStep,
-    formData,
-    goToStep,
-    goBack,
-    isCurrentStepValid,
-    getCurrentStepErrors,
-    isStep1: step === 1,
-    isStep2: step === 2,
-    isStep3: step === 3,
-  }), [
-    form,
-    onSubmit,
-    submitApplication,
-    isSubmitting,
-    currentStep,
-    formData,
-    goToStep,
-    goBack,
-    isCurrentStepValid,
-    getCurrentStepErrors,
-    step,
-  ])
+  return useMemo(
+    () => ({
+      form,
+      onSubmit,
+      submitApplication,
+      isSubmitting,
+      currentStep,
+      formData,
+      goToStep,
+      goBack,
+      isCurrentStepValid,
+      getCurrentStepErrors,
+      isStep1: step === 1,
+      isStep2: step === 2,
+      isStep3: step === 3,
+    }),
+    [
+      form,
+      onSubmit,
+      submitApplication,
+      isSubmitting,
+      currentStep,
+      formData,
+      goToStep,
+      goBack,
+      isCurrentStepValid,
+      getCurrentStepErrors,
+      step,
+    ]
+  )
 }

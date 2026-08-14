@@ -1,6 +1,6 @@
 // app/(forms)/passport/page.tsx
-import { redirect } from 'next/navigation'
+import { redirect } from "next/navigation"
 
 export default function TheatrePage() {
-  redirect('theatre/1')
-} 
+  redirect("theatre/1")
+}

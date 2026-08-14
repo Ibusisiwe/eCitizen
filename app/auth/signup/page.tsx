@@ -1,20 +1,19 @@
-import type { Metadata } from 'next'
-import { SignupForm } from '@/components/signup-form'
-import EcitizenIcon from "@/components/ui/shared/icons/ecitizen-icon"
+import type { Metadata } from "next"
 import Link from "next/link"
-
+import { SignupForm } from "@/components/signup-form"
+import EcitizenIcon from "@/components/ui/shared/icons/ecitizen-icon"
 
 export const metadata: Metadata = {
-  title: 'Sign up | eCitizen',
-  description: 'Government of Kenya services simplified',
+  title: "Sign up | eCitizen",
+  description: "Government of Kenya services simplified",
 }
 export default function SignupPage() {
   return (
     <div className="grid min-h-svh lg:grid-cols-2">
-      <div className="flex flex-col gap-4 p-6 md:p-10 h-screen overflow-y-auto">
+      <div className="flex h-screen flex-col gap-4 overflow-y-auto p-6 md:p-10">
         <div className="flex justify-center gap-2 md:justify-start">
           <Link href="/" className="flex items-center gap-2 font-medium">
-            <div className="flex size-6 items-center justify-center rounded-md bg-white text-primary-foreground">
+            <div className="text-primary-foreground flex size-6 items-center justify-center rounded-md bg-white">
               <EcitizenIcon />
             </div>
             eCitizen
@@ -26,7 +25,7 @@ export default function SignupPage() {
           </div>
         </div>
       </div>
-      <div className="relative hidden bg-muted lg:block h-screen sticky-top-0">
+      <div className="bg-muted sticky-top-0 relative hidden h-screen lg:block">
         <img
           src="/images/market.jpg"
           alt="Image"

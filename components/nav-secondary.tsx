@@ -1,14 +1,9 @@
-import * as React from "react"
 import { type LucideIcon } from "lucide-react"
 import Link from "next/link"
-import {
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  useSidebar,
-} from '@/components/ui/header/sidebar'
-import { useIsMobile } from '@/hooks/use-mobile'
-import { usePathname } from 'next/navigation'
+import { usePathname } from "next/navigation"
+import * as React from "react"
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/components/ui/header/sidebar"
+import { useIsMobile } from "@/hooks/use-mobile"
 
 export function NavSecondary({
   items,
@@ -42,19 +37,20 @@ export function NavSecondary({
   }
 
   return (
-        <SidebarMenu {...props}>
-          {items.map((item) => {
-          const active = isActive(item.url)
-            return (
-            <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton asChild isActive={active} size="sm">
-                <Link href={item.url} onClick={handleLinkClick}>
-                  <item.icon />
-                  <span>{item.title}</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          )})}
-        </SidebarMenu>
+    <SidebarMenu {...props}>
+      {items.map((item) => {
+        const active = isActive(item.url)
+        return (
+          <SidebarMenuItem key={item.title}>
+            <SidebarMenuButton asChild isActive={active} size="sm">
+              <Link href={item.url} onClick={handleLinkClick}>
+                <item.icon />
+                <span>{item.title}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        )
+      })}
+    </SidebarMenu>
   )
 }

@@ -1,32 +1,23 @@
 // app/api/passport/apply/route.ts
-import { NextRequest, NextResponse } from 'next/server'
-import { z } from 'zod'
-import { fullPassportSchema } from '@/lib/schemas/passport.schema'
-import { db } from '@/lib/db'
-import { auth } from '@/lib/auth/server';
-import { notificationService } from '@/lib/services/notification.service'
+import { NextRequest, NextResponse } from "next/server"
+import { z } from "zod"
+import { auth } from "@/lib/auth/server"
+import { db } from "@/lib/db"
+import { fullPassportSchema } from "@/lib/schemas/passport.schema"
+import { notificationService } from "@/lib/services/notification.service"
 
 export async function POST(request: NextRequest) {
   try {
-
-     const session = await auth.getSession()
+    const session = await auth.getSession()
     if (!session?.data?.user?.id) {
-      return NextResponse.json(
-        { success: false, message: 'Unauthorized' },
-        { status: 401 }
-      )
+      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 })
     }
 
     const body = await request.json()
-    
-    // Validate the full form data
+
+
     const validatedData = fullPassportSchema.parse(body)
     
-    // Here you would:
-    // 1. Save to database
-    // 2. Send confirmation email
-    
-    // Generate application ID
     const applicationId = `PAS-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`
 
     // Insert into database
@@ -80,35 +71,35 @@ export async function POST(request: NextRequest) {
       )
       RETURNING *
     `
-    
+
     if (!result) {
-      throw new Error('Failed to create application')
+      throw new Error("Failed to create application")
     }
 
-    await notificationService.notifyApplicationSubmitted(
-        session.data.user.id,  // Fix: Use session.data.user.id
-        'passport',   // Changed from 'toxicology' to match the form
-        result.id,      
-    )
+    await notificationService.notifyApplicationSubmitted(session.data.user.id, "passport", result.id)
 
-    
-    
     return NextResponse.json({
       success: true,
       applicationId,
-      message: 'Application submitted successfully',
+      message: "Application submitted successfully",
     })
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({
-        success: false,
-        errors: error.issues,
-      }, { status: 400 })
+      return NextResponse.json(
+        {
+          success: false,
+          errors: error.issues,
+        },
+        { status: 400 }
+      )
     }
-    
-    return NextResponse.json({
-      success: false,
-      message: 'Internal server error',
-    }, { status: 500 })
+
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Internal server error",
+      },
+      { status: 500 }
+    )
   }
 }

@@ -1,32 +1,28 @@
 // app/dashboard/(forms)/passport/components/PersonalInfoFields.tsx
-'use client'
+"use client"
 
-import { UseFormReturn } from 'react-hook-form'
-import { Controller } from 'react-hook-form'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
-import { Checkbox } from '@/components/ui/checkbox'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { PersonalInfo } from '@/lib/schemas/police.clear.schema'
+import { Controller , UseFormReturn } from "react-hook-form"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { PersonalInfo } from "@/lib/schemas/police.clear.schema"
 
 interface PersonalInfoFieldsProps {
-  form: UseFormReturn<PersonalInfo> // ✅ Use specific type instead of any
+  form: UseFormReturn<PersonalInfo>
 }
 
 export function PersonalInfoFields({ form }: PersonalInfoFieldsProps) {
-  const { control, formState: { errors } } = form
+  const {
+    control,
+    formState: { errors },
+  } = form
 
   return (
     <div className="space-y-6">
       {/* Name Fields */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <Controller
           name="firstName"
           control={control}
@@ -36,13 +32,11 @@ export function PersonalInfoFields({ form }: PersonalInfoFieldsProps) {
               <Input
                 id="firstName"
                 {...field}
-                value={field.value ?? ''}
+                value={field.value ?? ""}
                 placeholder="John"
-                className={errors.firstName ? 'border-red-500' : ''}
+                className={errors.firstName ? "border-red-500" : ""}
               />
-              {errors.firstName && (
-                <p className="text-sm text-red-500">{errors.firstName.message}</p>
-              )}
+              {errors.firstName && <p className="text-sm text-red-500">{errors.firstName.message}</p>}
             </div>
           )}
         />
@@ -53,13 +47,8 @@ export function PersonalInfoFields({ form }: PersonalInfoFieldsProps) {
           render={({ field }) => (
             <div className="space-y-2">
               <Label htmlFor="middleName">Middle Name</Label>
-              <Input 
-                id="middleName"
-                {...field} 
-                value={field.value ?? ''} 
-                placeholder="Kamilu" 
-              />
-              <p className="text-sm text-card-foreground/50">Optional</p>
+              <Input id="middleName" {...field} value={field.value ?? ""} placeholder="Kamilu" />
+              <p className="text-card-foreground/50 text-sm">Optional</p>
             </div>
           )}
         />
@@ -73,34 +62,27 @@ export function PersonalInfoFields({ form }: PersonalInfoFieldsProps) {
               <Input
                 id="lastName"
                 {...field}
-                value={field.value ?? ''}
+                value={field.value ?? ""}
                 placeholder="Mvanzu"
-                className={errors.lastName ? 'border-red-500' : ''}
+                className={errors.lastName ? "border-red-500" : ""}
               />
-              {errors.lastName && (
-                <p className="text-sm text-red-500">{errors.lastName.message}</p>
-              )}
+              {errors.lastName && <p className="text-sm text-red-500">{errors.lastName.message}</p>}
             </div>
           )}
         />
       </div>
 
       {/* Gender*/}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Controller
           name="gender"
           control={control}
           render={({ field }) => (
             <div className="space-y-2">
               <Label htmlFor="gender">Gender *</Label>
-              <Select 
-                onValueChange={field.onChange} 
-                value={field.value || ''}
-              >
+              <Select onValueChange={field.onChange} value={field.value || ""}>
                 <SelectTrigger id="gender">
-                  <SelectValue placeholder="Select gender" 
-                className={errors.gender ? 'border-red-500' : ''}
-                  />
+                  <SelectValue placeholder="Select gender" className={errors.gender ? "border-red-500" : ""} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="">None</SelectItem>
@@ -108,9 +90,7 @@ export function PersonalInfoFields({ form }: PersonalInfoFieldsProps) {
                   <SelectItem value="Female">Female</SelectItem>
                 </SelectContent>
               </Select>
-              {errors.gender && (
-                <p className="text-sm text-red-500">{errors.gender.message}</p>
-              )}
+              {errors.gender && <p className="text-sm text-red-500">{errors.gender.message}</p>}
             </div>
           )}
         />
@@ -125,13 +105,11 @@ export function PersonalInfoFields({ form }: PersonalInfoFieldsProps) {
                 id="dateOfBirth"
                 type="date"
                 {...field}
-                value={field.value ?? ''}
-                className={errors.dateOfBirth ? 'border-red-500' : ''}
+                value={field.value ?? ""}
+                className={errors.dateOfBirth ? "border-red-500" : ""}
               />
-              {errors.dateOfBirth && (
-                <p className="text-sm text-red-500">{errors.dateOfBirth.message}</p>
-              )}
-              <p className="text-sm text-card-foreground/50">You must be at least 18 years old</p>
+              {errors.dateOfBirth && <p className="text-sm text-red-500">{errors.dateOfBirth.message}</p>}
+              <p className="text-card-foreground/50 text-sm">You must be at least 18 years old</p>
             </div>
           )}
         />
@@ -147,13 +125,11 @@ export function PersonalInfoFields({ form }: PersonalInfoFieldsProps) {
             <Input
               id="idNumber"
               {...field}
-              value={field.value ?? ''}
+              value={field.value ?? ""}
               placeholder="XXXXXXXX"
-              className={errors.idNumber ? 'border-red-500' : ''}
+              className={errors.idNumber ? "border-red-500" : ""}
             />
-            {errors.idNumber && (
-              <p className="text-sm text-red-500">{errors.idNumber.message}</p>
-            )}
+            {errors.idNumber && <p className="text-sm text-red-500">{errors.idNumber.message}</p>}
           </div>
         )}
       />
@@ -169,13 +145,11 @@ export function PersonalInfoFields({ form }: PersonalInfoFieldsProps) {
               id="phone"
               placeholder="755501237"
               {...field}
-              value={field.value ?? ''}
-              className={errors.phone ? 'border-red-500' : ''}
+              value={field.value ?? ""}
+              className={errors.phone ? "border-red-500" : ""}
             />
-            {errors.phone && (
-              <p className="text-sm text-red-500">{errors.phone.message as string}</p>
-            )}
-            <p className="text-sm text-card-foreground/60">Format: XXXXXXXXX . Omit country code</p>
+            {errors.phone && <p className="text-sm text-red-500">{errors.phone.message as string}</p>}
+            <p className="text-card-foreground/60 text-sm">Format: XXXXXXXXX . Omit country code</p>
           </div>
         )}
       />
@@ -183,7 +157,7 @@ export function PersonalInfoFields({ form }: PersonalInfoFieldsProps) {
       {/* Place of Birth */}
       <div className="space-y-4">
         <Label className="text-base font-semibold">Address</Label>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <Controller
             name="address.town"
             control={control}
@@ -193,13 +167,11 @@ export function PersonalInfoFields({ form }: PersonalInfoFieldsProps) {
                 <Input
                   id="address.town"
                   {...field}
-                  value={field.value ?? ''}
+                  value={field.value ?? ""}
                   placeholder="Keroka"
-                  className={errors.address?.town ? 'border-red-500' : ''}
+                  className={errors.address?.town ? "border-red-500" : ""}
                 />
-                {errors.address?.town && (
-                  <p className="text-sm text-red-500">{errors.address.town.message}</p>
-                )}
+                {errors.address?.town && <p className="text-sm text-red-500">{errors.address.town.message}</p>}
               </div>
             )}
           />
@@ -213,9 +185,9 @@ export function PersonalInfoFields({ form }: PersonalInfoFieldsProps) {
                 <Input
                   id="address.constituency"
                   {...field}
-                  value={field.value ?? ''}
+                  value={field.value ?? ""}
                   placeholder="Kitutu Masaba"
-                  className={errors.address?.constituency ? 'border-red-500' : ''}
+                  className={errors.address?.constituency ? "border-red-500" : ""}
                 />
                 {errors.address?.constituency && (
                   <p className="text-sm text-red-500">{errors.address.constituency.message}</p>
@@ -233,13 +205,11 @@ export function PersonalInfoFields({ form }: PersonalInfoFieldsProps) {
                 <Input
                   id="address.county"
                   {...field}
-                  value={field.value ?? ''}
+                  value={field.value ?? ""}
                   placeholder="Nyamira"
-                  className={errors.address?.county ? 'border-red-500' : ''}
+                  className={errors.address?.county ? "border-red-500" : ""}
                 />
-                {errors.address?.county && (
-                  <p className="text-sm text-red-500">{errors.address.county.message}</p>
-                )}
+                {errors.address?.county && <p className="text-sm text-red-500">{errors.address.county.message}</p>}
               </div>
             )}
           />

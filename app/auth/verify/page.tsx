@@ -1,32 +1,26 @@
-// /auth/verify/page.tsx
-import type { Metadata } from 'next'
-import { VerifyForm } from "@/components/verify-form"
-import EcitizenIcon from "@/components/ui/shared/icons/ecitizen-icon"
+import type { Metadata } from "next"
 import Link from "next/link"
-
+import EcitizenIcon from "@/components/ui/shared/icons/ecitizen-icon"
+import { VerifyForm } from "@/components/verify-form"
 
 export const metadata: Metadata = {
-  title: 'Verify Email | eCitizen',
-  description: 'Government of Kenya services simplified',
+  title: "Verify Email | eCitizen",
+  description: "Government of Kenya services simplified",
 }
 
 interface VerifyPageProps {
-  searchParams: Promise<{ email?: string }>  // ✅ Note: Promise type
+  searchParams: Promise<{ email?: string }>
 }
 
-export default async function VerifyPage({
-  searchParams,
-}: VerifyPageProps) {
-
-    // const email = searchParams.email || ''
-    const params = await searchParams  // ✅ Await the promise
-  const email = params.email || ''
+export default async function VerifyPage({ searchParams }: VerifyPageProps) {
+  const params = await searchParams
+  const email = params.email || ""
   return (
     <div className="grid min-h-svh lg:grid-cols-2">
       <div className="flex flex-col gap-4 p-6 md:p-10">
         <div className="flex justify-center gap-2 md:justify-start">
           <Link href="/" className="flex items-center gap-2 font-medium">
-            <div className="flex size-6 items-center justify-center rounded-md bg-white text-primary-foreground">
+            <div className="text-primary-foreground flex size-6 items-center justify-center rounded-md bg-white">
               <EcitizenIcon />
             </div>
             eCitizen
@@ -38,7 +32,7 @@ export default async function VerifyPage({
           </div>
         </div>
       </div>
-      <div className="relative hidden bg-muted lg:block">
+      <div className="bg-muted relative hidden lg:block">
         <img
           src="/images/market.jpg"
           alt="Image"

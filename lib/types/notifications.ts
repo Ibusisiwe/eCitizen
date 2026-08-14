@@ -1,12 +1,7 @@
 // lib/types/notifications.ts
 
-export type NotificationCategory = 
-  | 'passport'
-  | 'birth_certificate'
-  | 'police_clearance'
-  | 'theatre_equipment'
-  | 'toxicology'
-
+export type NotificationCategory =
+  "passport" | "birth_certificate" | "police_clearance" | "theatre_equipment" | "toxicology"
 
 export interface Notification {
   id: number

@@ -1,20 +1,17 @@
-import type { Metadata } from 'next'
-import { AppSidebar } from '@/components/app-sidebar'
-import { SiteHeader } from '@/components/site-header'
-import { SiteFooter } from '@/components/site-footer'
-import {
-  SidebarInset,
-  SidebarProvider,
-} from '@/components/ui/header/sidebar'
-import { ScrollToTop } from '@/components/scroll-to-top'
+import type { Metadata } from "next"
+import { AppSidebar } from "@/components/app-sidebar"
+import { ScrollToTop } from "@/components/scroll-to-top"
+import { SiteFooter } from "@/components/site-footer"
+import { SiteHeader } from "@/components/site-header"
+import { SidebarInset, SidebarProvider } from "@/components/ui/header/sidebar"
 
 export const iframeHeight = "800px"
 
 export const description = "A sidebar with a header, and a footer."
 
 export const metadata: Metadata = {
-  title: 'Dashboard | eCitizen',
-  description: 'Government of Kenya services simplified',
+  title: "Dashboard | eCitizen",
+  description: "Government of Kenya services simplified",
 }
 
 export default function DashboardLayout({
@@ -29,12 +26,12 @@ export default function DashboardLayout({
         <div className="flex flex-1">
           <AppSidebar />
           <SidebarInset>
-            <ScrollToTop/>
+            <ScrollToTop />
             {children}
           </SidebarInset>
         </div>
       </SidebarProvider>
       <SiteFooter></SiteFooter>
-    </div>   
+    </div>
   )
 }

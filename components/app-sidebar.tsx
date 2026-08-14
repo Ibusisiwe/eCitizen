@@ -1,25 +1,21 @@
 "use client"
 
-import { authClient } from '@/lib/auth/client'
-import type { Session } from '@/lib/auth/types'
-import * as React from "react"
-import Link from "next/link"
 import {
-  House,
-  UserRoundArrowLeft,
-  BellDot,
-  Timeline,
   BadgeQuestionMark,
-  HatGlasses,
+  BellDot,
   Handshake,
+  HatGlasses,
+  House,
   LogOut,
+  Timeline,
   User,
+  UserRoundArrowLeft,
 } from "lucide-react"
-import EcitizenIcon from "@/components/ui/shared/icons/ecitizen-icon"
-import { NavMain } from '@/components/nav-main'
-import { NavSecondary } from '@/components/nav-secondary'
-import { NavUser } from '@/components/nav-user'
-import { useIsMobile } from '@/hooks/use-mobile'
+import Link from "next/link"
+import * as React from "react"
+import { NavMain } from "@/components/nav-main"
+import { NavSecondary } from "@/components/nav-secondary"
+import { NavUser } from "@/components/nav-user"
 import {
   Sidebar,
   SidebarContent,
@@ -29,14 +25,13 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from '@/components/ui/header/sidebar'
+} from "@/components/ui/header/sidebar"
+import EcitizenIcon from "@/components/ui/shared/icons/ecitizen-icon"
+import { useIsMobile } from "@/hooks/use-mobile"
+import { authClient } from "@/lib/auth/client"
+import type { Session } from "@/lib/auth/types"
 
 const data = {
-  // user: {
-  //   name: "shadcn",
-  //   email: "m@example.com",
-  //   icon: User,
-  // },
   navMain: [
     {
       title: "Home",
@@ -48,7 +43,7 @@ const data = {
       title: "My Profile",
       url: "/dashboard/profile",
       icon: UserRoundArrowLeft,
-      segment: "profile"
+      segment: "profile",
     },
     {
       title: "Notifications",
@@ -88,27 +83,28 @@ const data = {
 }
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-  // const { data: session } = await authClient.getSession();
   const [session, setSession] = React.useState<Session | null>(null)
   const [loading, setLoading] = React.useState(true)
 
   React.useEffect(() => {
-    authClient.getSession().then((result) => {
-      if (result.data?.session && result.data?.user) {
-        setSession(result.data);
-      }
-      setLoading(false);
-    }).catch(() => {
-      setLoading(false)
-    })
-  }, []);
+    authClient
+      .getSession()
+      .then((result) => {
+        if (result.data?.session && result.data?.user) {
+          setSession(result.data)
+        }
+        setLoading(false)
+      })
+      .catch(() => {
+        setLoading(false)
+      })
+  }, [])
 
   const userData = React.useMemo(() => {
-    // If session exists, use real user data
     if (session?.user) {
       return {
-        name: session.user.name || 'User',
-        email: session.user.email || 'user@example.com',
+        name: session.user.name || "User",
+        email: session.user.email || "user@example.com",
         icon: User,
       }
     }
@@ -131,28 +127,27 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   }
 
   return (
-    <Sidebar
-      className="top-(--header-height) h-[calc(100svh-var(--header-height))]!"
-      {...props}
-    >
-      {isMobile && (<SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton size="lg" asChild>
-              <Link href="/dashboard" onClick={handleLinkClick}>
-                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary-foreground text-sidebar-primary-foreground">
-                  <EcitizenIcon />
-                </div>
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">eCitizen</span>
-                </div>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>)}
+    <Sidebar className="top-(--header-height) h-[calc(100svh-var(--header-height))]!" {...props}>
+      {isMobile && (
+        <SidebarHeader>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton size="lg" asChild>
+                <Link href="/dashboard" onClick={handleLinkClick}>
+                  <div className="bg-sidebar-primary-foreground text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
+                    <EcitizenIcon />
+                  </div>
+                  <div className="grid flex-1 text-left text-sm leading-tight">
+                    <span className="truncate font-medium">eCitizen</span>
+                  </div>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarHeader>
+      )}
       <SidebarContent>
-        <NavMain items={data.navMain}/>
+        <NavMain items={data.navMain} />
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarFooter className="max-w-48">
